@@ -1,0 +1,147 @@
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
+import { ShoppingCart, Sparkles } from "lucide-react";
+
+export default function ProjectCondorLuxury() {
+  return (
+    <div className="min-h-screen bg-black text-white">
+      {/* Hero Section */}
+      <section className="relative px-8 py-24 max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9 }}
+        >
+          <p className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/10 text-sm tracking-wide">
+            <Sparkles className="w-4 h-4 text-yellow-400" /> Luxury Golf Training
+          </p>
+
+          <h1 className="text-6xl font-extrabold mt-8 leading-tight">
+            Project Condor
+          </h1>
+          <p className="mt-4 text-xl text-gray-300 max-w-xl">
+            A premium magnetic heel stability aid designed to train balance,
+            power transfer, and proper downswing mechanics.
+          </p>
+
+          <div className="mt-10 flex gap-4">
+            <a href="#preorder">
+              <Button className="rounded-2xl px-10 py-7 text-lg bg-yellow-500 text-black hover:bg-yellow-400 shadow-xl">
+                <ShoppingCart className="w-5 h-5 mr-2" /> Pre-Order $55
+              </Button>
+            </a>
+          </div>
+
+          <p className="mt-4 text-sm text-gray-500">
+            Limited first batch • Shipping Spring 2026
+          </p>
+        </motion.div>
+
+        {/* Product Image */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.9 }}
+          className="flex justify-center"
+        >
+          <Card className="rounded-[2.5rem] overflow-hidden shadow-2xl border border-white/10">
+            <img
+              src="/mnt/data/image (1).png"
+              alt="Project Condor Product"
+              className="w-full object-cover"
+            />
+          </Card>
+        </motion.div>
+      </section>
+
+      {/* Lifestyle Image Banner */}
+      <section className="max-w-7xl mx-auto px-8 pb-20">
+        <Card className="rounded-[2.5rem] overflow-hidden shadow-xl border border-white/10">
+          <img
+            src="/mnt/data/A_screenshot_of_Project_Condor's_pre-order_landing.png"
+            alt="Lifestyle Golf Training"
+            className="w-full object-cover"
+          />
+        </Card>
+      </section>
+
+      {/* Preorder Form */}
+      <section
+        id="preorder"
+        className="px-8 py-24 bg-gradient-to-b from-black to-gray-900"
+      >
+        <div className="max-w-3xl mx-auto text-center">
+          <h2 className="text-5xl font-bold">Reserve Yours Today</h2>
+          <p className="mt-4 text-gray-400 text-lg">
+            Enter your details below to secure your Project Condor preorder.
+          </p>
+
+          <Card className="mt-12 rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl shadow-xl">
+            <CardContent className="p-10">
+              <form
+                action="https://formspree.io/f/mkovwonp"
+                method="POST"
+                className="grid gap-6 text-left"
+              >
+                <div>
+                  <label className="block text-sm text-gray-300 mb-2">
+                    Full Name
+                  </label>
+                  <input
+                    type="text"
+                    name="name"
+                    required
+                    className="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm text-gray-300 mb-2">
+                    Email Address
+                  </label>
+                  <input
+                    type="email"
+                    name="email"
+                    required
+                    className="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm text-gray-300 mb-2">
+                    Quantity
+                  </label>
+                  <input
+                    type="number"
+                    name="quantity"
+                    min="1"
+                    defaultValue="1"
+                    className="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white"
+                  />
+                </div>
+
+                <Button
+                  type="submit"
+                  className="w-full rounded-2xl py-7 text-lg bg-yellow-500 text-black hover:bg-yellow-400 shadow-xl"
+                >
+                  Submit Pre-Order Request
+                </Button>
+
+                <p className="text-xs text-gray-500 text-center mt-2">
+                  Submissions go directly to your inbox. Payment will be
+                  collected once production begins.
+                </p>
+              </form>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-10 text-center text-gray-600 text-sm border-t border-white/10">
+        © {new Date().getFullYear()} Project Condor. Luxury Golf Training.
+      </footer>
+    </div>
+  );
+}
